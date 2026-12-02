@@ -41,6 +41,15 @@ const rankIcon = (rankIcon, rankLevel, percentile) => {
           ${percentile.toFixed(1)}%
         </text>
       `;
+    case "grade":
+      return `
+        <text x="-5" y="-14" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="grade-rank-label" class="rank-grade-label">
+          GRADE
+        </text>
+        <text x="-5" y="9" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="grade-rank-icon" class="rank-grade-text">
+          ${rankLevel}
+        </text>
+      `;
     case "default":
     default:
       return `

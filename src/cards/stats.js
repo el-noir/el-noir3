@@ -165,6 +165,7 @@ const getProgressAnimation = ({ progress }) => {
  * @param {string} colors.ringColor The ring color.
  * @param {boolean} colors.show_icons Whether to show icons.
  * @param {number} colors.progress The progress value to animate to.
+ * @param {boolean} colors.emphasizeRank Whether to render the enlarged `grade` rank styles.
  * @returns {string} Card CSS styles.
  */
 const getStyles = ({
@@ -175,6 +176,7 @@ const getStyles = ({
   ringColor,
   show_icons,
   progress,
+  emphasizeRank,
 }) => {
   return `
     .stat {
@@ -224,6 +226,26 @@ const getStyles = ({
       animation: rankAnimation 1s forwards ease-in-out;
     }
     ${process.env.NODE_ENV === "test" ? "" : getProgressAnimation({ progress })}
+    ${
+      emphasizeRank
+        ? `
+    .rank-circle-rim {
+      opacity: 0.25;
+    }
+    .rank-circle {
+      opacity: 1;
+    }
+    .rank-grade-label {
+      font: 700 9px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${ringColor};
+      letter-spacing: 2.5px;
+      opacity: 0.85;
+    }
+    .rank-grade-text {
+      font: 800 36px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${ringColor};
+    }
+    `
+        : ""
+    }
   `;
 };
 
@@ -458,6 +480,7 @@ const renderStatsCard = (stats, options = {}) => {
     iconColor,
     show_icons,
     progress,
+    emphasizeRank: rank_icon === "grade",
   });
 
   const calculateTextWidth = () => {
@@ -556,7 +579,7 @@ const renderStatsCard = (stats, options = {}) => {
     : `<g data-testid="rank-circle"
           transform="translate(${calculateRankXTranslation()}, ${
             height / 2 - 50
-          })">
+          })${rank_icon === "grade" ? " scale(1.2)" : ""}">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
         <circle class="rank-circle" cx="-10" cy="8" r="40" />
         <g class="rank-text">
