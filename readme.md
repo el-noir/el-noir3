@@ -301,6 +301,7 @@ You can customize the appearance of all your cards however you wish with URL par
 | `cache_seconds` | Sets the cache header manually (min: 21600, max: 86400). | integer | `21600` |
 | `locale` | Sets the language in the card, you can check full list of available locales [here](#available-locales). | enum | `en` |
 | `border_radius` | Corner rounding on the card. | number | `4.5` |
+| `card_style` | Stats and top languages cards only. `pine` applies the pine-tree look: mint-to-beige background, tan border, soft drop shadow, translucent accent band, Tahoma/Verdana text, green labels, purple icons and a green-purple-tan rank ring. It overrides the color options. | enum | `default` |
 
 <table><tr><td>
 ⚠️<b>Warning</b>
@@ -393,7 +394,7 @@ If we don't support your language, please consider contributing! You can find mo
 | `hide_title` | Hides the title of your stats card. | boolean | `false` |
 | `card_width` | Sets the card's width manually. | number | `500px  (approx.)` |
 | `hide_rank` | Hides the rank and automatically resizes the card width. | boolean | `false` |
-| `rank_icon` | Shows alternative rank icon (i.e. `github`, `percentile`, `grade` or `default`). `grade` enlarges the rank circle and shows the rank letter in the ring color under a "GRADE" label. | enum | `default` |
+| `rank_icon` | Shows alternative rank icon (i.e. `github`, `percentile`, `grade` or `default`). `grade` enlarges the rank circle and shows a large rank letter in the ring color. | enum | `default` |
 | `show_icons` | Shows icons near all stats. | boolean | `false` |
 | `include_all_commits` | Count total commits instead of just the current year commits. | boolean | `false` |
 | `line_height` | Sets the line height between text. | integer | `25` |

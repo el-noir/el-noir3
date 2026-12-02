@@ -43,10 +43,7 @@ const rankIcon = (rankIcon, rankLevel, percentile) => {
       `;
     case "grade":
       return `
-        <text x="-5" y="-14" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="grade-rank-label" class="rank-grade-label">
-          GRADE
-        </text>
-        <text x="-5" y="9" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="grade-rank-icon" class="rank-grade-text">
+        <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="grade-rank-icon" class="rank-grade-text">
           ${rankLevel}
         </text>
       `;

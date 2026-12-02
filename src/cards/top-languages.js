@@ -795,6 +795,7 @@ const renderTopLanguages = (topLangs, options = {}) => {
     locale,
     langs_count = getDefaultLanguagesCountByLayout({ layout, hide_progress }),
     border_radius,
+    card_style,
     border_color,
     disable_animations,
     stats_format = "percentages",
@@ -882,6 +883,7 @@ const renderTopLanguages = (topLangs, options = {}) => {
     width,
     height,
     border_radius,
+    card_style,
     colors,
   });
 

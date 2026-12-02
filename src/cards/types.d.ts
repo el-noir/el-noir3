@@ -1,5 +1,6 @@
 type ThemeNames = keyof typeof import("../../themes/index.js");
 type RankIcon = "default" | "github" | "percentile" | "grade";
+type CardStyle = "default" | "pine";
 
 export type CommonOptions = {
   title_color: string;
@@ -29,6 +30,7 @@ export type StatCardOptions = CommonOptions & {
   ring_color: string;
   text_bold: boolean;
   rank_icon: RankIcon;
+  card_style: CardStyle;
   show: string[];
 };
 
@@ -47,6 +49,7 @@ export type TopLangOptions = CommonOptions & {
   disable_animations: boolean;
   hide_progress: boolean;
   stats_format: "percentages" | "bytes";
+  card_style: CardStyle;
 };
 
 export type WakaTimeOptions = CommonOptions & {

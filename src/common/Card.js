@@ -3,6 +3,22 @@
 import { encodeHTML } from "./html.js";
 import { flexLayout } from "./render.js";
 
+const PINE_MARGIN = 16;
+
+const PINE_CSS = `
+          * {
+            font-family: Tahoma, Verdana, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif !important;
+          }
+          .header { fill: #142017; font-weight: 800; }
+          .stat { fill: #1F8A4C; font-weight: 650; }
+          .stat[data-testid] { fill: #1F2A23; font-weight: 850; }
+          .icon { fill: #6D28D9; opacity: 0.92; }
+          .lang-name { fill: #2E3C33; }
+          .rank-text, .rank-grade-text { fill: #142017; font-weight: 900; }
+          .rank-circle-rim { stroke: #B69B78; opacity: 0.45; }
+          .rank-circle { stroke: url(#pine-accent); opacity: 1; }
+`;
+
 class Card {
   /**
    * Creates a new card instance.
@@ -11,6 +27,7 @@ class Card {
    * @param {number=} args.width Card width.
    * @param {number=} args.height Card height.
    * @param {number=} args.border_radius Card border radius.
+   * @param {string=} args.card_style Card decoration style (`pine` or default).
    * @param {string=} args.customTitle Card custom title.
    * @param {string=} args.defaultTitle Card default title.
    * @param {string=} args.titlePrefixIcon Card title prefix icon.
@@ -25,6 +42,7 @@ class Card {
     width = 100,
     height = 100,
     border_radius = 4.5,
+    card_style,
     colors = {},
     customTitle,
     defaultTitle = "",
@@ -37,6 +55,7 @@ class Card {
     this.hideTitle = false;
 
     this.border_radius = border_radius;
+    this.cardStyle = card_style;
 
     // returns theme based colors with proper overrides and defaults
     this.colors = colors;
@@ -175,6 +194,42 @@ class Card {
   }
 
   /**
+   * @returns {string} The pine style definitions: background, accent gradient, shadow and clip path.
+   */
+  renderPineDefs() {
+    return `
+        <defs>
+          <linearGradient id="pine-bg" x1="0" y1="0" x2="${this.width}" y2="${this.height}" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#F2FBF4" />
+            <stop offset="1" stop-color="#EFE6D7" />
+          </linearGradient>
+          <linearGradient id="pine-accent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1F8A4C" />
+            <stop offset="0.5" stop-color="#6D28D9" />
+            <stop offset="1" stop-color="#9A7B4F" />
+          </linearGradient>
+          <filter id="pine-shadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.12" />
+          </filter>
+          <clipPath id="pine-clip">
+            <rect x="0.5" y="0.5" rx="${this.border_radius}" width="${this.width - 1}" height="${this.height - 1}" />
+          </clipPath>
+        </defs>
+        `;
+  }
+
+  /**
+   * @returns {string} The translucent diagonal accent band of the pine style.
+   */
+  renderPineBand() {
+    const w = this.width;
+    const h = this.height;
+    return `
+        <path d="M${w * 0.66} 0 L${w * 0.86} 0 L${w * 0.96} ${h} L${w * 0.76} ${h} Z" fill="url(#pine-accent)" opacity="0.08" clip-path="url(#pine-clip)" />
+        `;
+  }
+
+  /**
    * Retrieves css animations for a card.
    *
    * @returns {string} Animation css.
@@ -206,11 +261,13 @@ class Card {
    * @returns {string} The rendered card.
    */
   render(body) {
+    const pine = this.cardStyle === "pine";
+    const margin = pine ? PINE_MARGIN : 0;
     return `
       <svg
-        width="${this.width}"
-        height="${this.height}"
-        viewBox="0 0 ${this.width} ${this.height}"
+        width="${this.width + margin * 2}"
+        height="${this.height + margin * 2}"
+        viewBox="0 0 ${this.width + margin * 2} ${this.height + margin * 2}"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -228,7 +285,7 @@ class Card {
             /* Selector detects Firefox */
             .header { font-size: 15.5px; }
           }
-          ${this.css}
+          ${this.css}${pine ? PINE_CSS : ""}
 
           ${process.env.NODE_ENV === "test" ? "" : this.getAnimations()}
           ${
@@ -237,24 +294,26 @@ class Card {
               : ""
           }
         </style>
-
-        ${this.renderGradient()}
+${pine ? `<g transform="translate(${margin}, ${margin})">` : ""}
+        ${this.renderGradient()}${pine ? this.renderPineDefs() : ""}
 
         <rect
           data-testid="card-bg"
           x="0.5"
           y="0.5"
           rx="${this.border_radius}"
-          height="99%"
-          stroke="${this.colors.borderColor}"
+          height="${pine ? this.height - 1 : "99%"}"
+          stroke="${pine ? "#B69B78" : this.colors.borderColor}"
           width="${this.width - 1}"
           fill="${
-            typeof this.colors.bgColor === "object"
-              ? "url(#gradient)"
-              : this.colors.bgColor
+            pine
+              ? "url(#pine-bg)"
+              : typeof this.colors.bgColor === "object"
+                ? "url(#gradient)"
+                : this.colors.bgColor
           }"
-          stroke-opacity="${this.hideBorder ? 0 : 1}"
-        />
+          stroke-opacity="${this.hideBorder ? 0 : 1}"${pine ? ` filter="url(#pine-shadow)"` : ""}
+        />${pine ? this.renderPineBand() : ""}
 
         ${this.hideTitle ? "" : this.renderTitle()}
 
@@ -266,7 +325,7 @@ class Card {
         >
           ${body}
         </g>
-      </svg>
+      ${pine ? "</g>" : ""}</svg>
     `;
   }
 }

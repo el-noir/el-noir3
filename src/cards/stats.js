@@ -235,13 +235,8 @@ const getStyles = ({
     .rank-circle {
       opacity: 1;
     }
-    .rank-grade-label {
-      font: 700 9px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${ringColor};
-      letter-spacing: 2.5px;
-      opacity: 0.85;
-    }
     .rank-grade-text {
-      font: 800 36px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${ringColor};
+      font: 800 40px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${ringColor};
     }
     `
         : ""
@@ -310,6 +305,7 @@ const renderStatsCard = (stats, options = {}) => {
     theme = "default",
     custom_title,
     border_radius,
+    card_style,
     border_color,
     number_format = "short",
     number_precision,
@@ -532,6 +528,7 @@ const renderStatsCard = (stats, options = {}) => {
     width,
     height,
     border_radius,
+    card_style,
     colors: {
       titleColor,
       textColor,
